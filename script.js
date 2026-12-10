@@ -3,12 +3,8 @@
 // ============================================================================
 const SHOP_CONFIG = {
   accountName: "ชื่อบัญชีร้านค้าของคุณ (เช่น บจก. ลักซ์ อะเทลิเยร์)",
-  // วางไฟล์รูป QR PromptPay จริงของคุณชื่อ promptpay-qr.png ในโฟลเดอร์เดียวกับ index.html
   qrImageFile: "promptpay-qr.png",
-  // หากคุณมี Backend เชื่อมต่อ API ตรวจสอบสลิปธนาคารจริง (เช่น SlipOK / EasySlip) ให้ใส่ URL ตรงนี้
-  // หากปล่อยว่าง ("") ระบบจะตรวจสอบโครงสร้าง QR มาตรฐาน Bank Slip (EMVCo) จากรูปสลิปในเบราว์เซอร์ให้อัตโนมัติ
-  slipVerifyApiUrl: "
-verify-slip.suridsada7.workers.dev"
+  slipVerifyApiUrl: "https://verify-slip.suridsada7.workers.dev"
 };
 
 const PRODUCTS = [
