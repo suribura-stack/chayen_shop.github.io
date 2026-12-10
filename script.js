@@ -15,15 +15,15 @@ const PRODUCTS = [
     id: "prod-1",
     titleTh: "Luxury Cinematic LUTs Pack (20 Presets)",
     titleEn: "Luxury Cinematic LUTs Pack (20 Presets)",
-    descTh: "ชุดเกรดสีโทนหรูหราสำหรับ Premiere Pro, DaVinci Resolve และ CapCut ไฟล์ .CUBE พร้อมคู่มือใช้งาน",
-    descEn: "Luxury color grading LUTs for Premiere Pro, DaVinci Resolve, and CapCut (.CUBE files included).",
-    price: 290,
-    thumb: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80",
+    descTh: "สูทขาว",
+    descEn: "suit",
+    price: 100,
+    thumb: "https://media.discordapp.net/attachments/1451864162325237770/1462454940046856406/2.png?ex=6b1b610c&is=6b1a0f8c&hm=cb36652577ec78fc964fb5fb8073ffbba1a819d085e7f77937dc6b410afdfb94&format=webp&quality=lossless&width=640&height=360",
     // ใส่ไฟล์วิดีโอ .mp4 ในเครื่อง หรือลิงก์ YouTube Embed ก็ได้
     videoType: "youtube",
     videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
     // ลิงก์ Google Drive สำหรับให้ลูกค้ากดดาวน์โหลดหลังแนบสลิปผ่าน
-    driveUrl: "https://drive.google.com/drive/folders/YOUR_GOOGLE_DRIVE_FOLDER_ID_1"
+    driveUrl: "https://drive.google.com/drive/folders/1as2xr3a6e_JGsd4zOTTvQQcCOh5ev9Vp?usp=drive_link"
   },
   {
     id: "prod-2",
