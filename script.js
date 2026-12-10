@@ -7,7 +7,8 @@ const SHOP_CONFIG = {
   qrImageFile: "promptpay-qr.png",
   // หากคุณมี Backend เชื่อมต่อ API ตรวจสอบสลิปธนาคารจริง (เช่น SlipOK / EasySlip) ให้ใส่ URL ตรงนี้
   // หากปล่อยว่าง ("") ระบบจะตรวจสอบโครงสร้าง QR มาตรฐาน Bank Slip (EMVCo) จากรูปสลิปในเบราว์เซอร์ให้อัตโนมัติ
-  slipVerifyApiUrl: ""
+  slipVerifyApiUrl: "
+verify-slip.suridsada7.workers.dev"
 };
 
 const PRODUCTS = [
