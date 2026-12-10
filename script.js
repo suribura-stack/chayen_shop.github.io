@@ -1,527 +1,167 @@
-// ============================================================================
-// 1. ตั้งค่าร้านค้า & รายการสินค้า (แก้ไขข้อมูลร้านและลิงก์ Google Drive ของคุณที่นี่)
-// ============================================================================
-const SHOP_CONFIG = {
-  accountName: "ชื่อบัญชีร้านค้าของคุณ (เช่น บจก. ลักซ์ อะเทลิเยร์)",
-  qrImageFile: "promptpay-qr.png",
-  slipVerifyApiUrl: "https://workers.dev"
-};
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE DIGITAL ATELIER | Digital Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">LUXE ATELIER</span>
+    </div>
+    <nav class="nav-actions">
+      <button id="musicToggle" class="pill-btn" type="button" title="Background Music">
+        <span id="musicIcon">♪</span> <span data-i18n="bgm">BGM</span>
+      </button>
+      <button id="langToggle" class="pill-btn" type="button">EN / TH</button>
+      <button id="themeToggle" class="pill-btn" type="button">☀ / ☾</button>
+      <button id="libraryBtn" class="pill-btn accent-outline" type="button">
+        <span data-i18n="myLibrary">คลังไฟล์ของฉัน</span> (<span id="libraryCount">0</span>)
+      </button>
+      <button id="authBtn" class="pill-btn primary-btn" type="button" data-i18n="login">เข้าสู่ระบบ</button>
+    </nav>
+  </header>
 
+  <audio id="bgmAudio" loop preload="none">
+    <source src="bgm.mp3" type="audio/mpeg" />
+  </audio>
 
-const PRODUCTS = [
-  {
-    id: "prod-1",
-    titleTh: "Luxury Cinematic LUTs Pack (20 Presets)",
-    titleEn: "Luxury Cinematic LUTs Pack (20 Presets)",
-    descTh: "สูทขาว",
-    descEn: "suit",
-    price: 100,
-    thumb: "https://media.discordapp.net/attachments/1451864162325237770/1462454940046856406/2.png?ex=6b1b610c&is=6b1a0f8c&hm=cb36652577ec78fc964fb5fb8073ffbba1a819d085e7f77937dc6b410afdfb94&format=webp&quality=lossless&width=640&height=360",
-    // ใส่ไฟล์วิดีโอ .mp4 ในเครื่อง หรือลิงก์ YouTube Embed ก็ได้
-    videoType: "youtube",
-    videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
-    // ลิงก์ Google Drive สำหรับให้ลูกค้ากดดาวน์โหลดหลังแนบสลิปผ่าน
-    driveUrl: "https://drive.google.com/drive/folders/1as2xr3a6e_JGsd4zOTTvQQcCOh5ev9Vp?usp=drive_link"
-  },
-  {
-    id: "prod-2",
-    titleTh: "Editorial Notion & Brand Kit Template",
-    titleEn: "Editorial Notion & Brand Kit Template",
-    descTh: "เทมเพลตจัดการแบรนด์และระบบร้านค้าออนไลน์ดีไซน์มินิมอลหรูหรา ปรับแต่งได้ครบทุกหน้า",
-    descEn: "Minimalist luxury brand management and storefront Notion template, fully customizable.",
-    price: 350,
-    thumb: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
-    videoType: "mp4",
-    videoUrl: "preview-2.mp4",
-    driveUrl: "https://drive.google.com/drive/folders/YOUR_GOOGLE_DRIVE_FOLDER_ID_2"
-  },
-  {
-    id: "prod-3",
-    titleTh: "Gold Foil & Silk Motion Overlays 4K",
-    titleEn: "Gold Foil & Silk Motion Overlays 4K",
-    descTh: "วิดีโอพื้นหลังและเอฟเฟกต์ผ้าไหมสีทองความละเอียด 4K 60fps สำหรับงานโฆษณาและวิดีโอเปิดตัว",
-    descEn: "4K 60fps gold foil and silk motion overlays for commercial videos and luxury reveals.",
-    price: 420,
-    thumb: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=80",
-    videoType: "youtube",
-    videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ",
-    driveUrl: "https://drive.google.com/drive/folders/YOUR_GOOGLE_DRIVE_FOLDER_ID_3"
-  }
-];
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker" data-i18n="heroKicker">CURATED DIGITAL ASSETS</p>
+      <h1 class="hero-title" data-i18n="heroTitle">ยกระดับงานสร้างสรรค์ด้วยไฟล์ดิจิทัลระดับพรีเมียม</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        เลือกชมตัวอย่างผลงานจริง ชำระเงินผ่าน PromptPay พร้อมแนบสลิปตรวจสอบอัตโนมัติ และรับลิงก์ดาวน์โหลดผ่าน Google Drive ทันที
+      </p>
+    </section>
 
-// ============================================================================
-// 2. คำแปลภาษาไทย / อังกฤษ
-// ============================================================================
-const I18N = {
-  th: {
-    bgm: "เพลงพื้นหลัง",
-    myLibrary: "คลังไฟล์ของฉัน",
-    login: "เข้าสู่ระบบ",
-    heroKicker: "CURATED DIGITAL ATELIER",
-    heroTitle: "ยกระดับงานสร้างสรรค์ด้วยไฟล์ดิจิทัลระดับพรีเมียม",
-    heroSub: "ชมตัวอย่างวิดีโอสินค้า ชำระเงินผ่าน PromptPay พร้อมแนบสลิปตรวจสอบ และรับลิงก์ดาวน์โหลดผ่าน Google Drive ทันที",
-    catalogTitle: "คอลเลกชันสินค้า",
-    catalogNote: "คลิกที่สินค้าเพื่อดูตัวอย่างและชำระเงิน",
-    footerDesc: "สตูดิโอจำหน่ายไฟล์ดิจิทัล เทมเพลต และพรีเซ็ตคุณภาพสูง พร้อมส่งมอบผ่าน Google Drive",
-    contactTitle: "ช่องทางการติดต่อร้านค้า",
-    priceLabel: "ราคา",
-    payTitle: "ชำระเงินผ่าน PromptPay",
-    paySub: "สแกน QR Code ด้านล่างด้วยแอปธนาคารของท่าน",
-    qrMissingTitle: "ไม่พบไฟล์ promptpay-qr.png",
-    qrMissingSub: "กรุณาวางรูป QR PromptPay จริงของร้านไว้ในโฟลเดอร์เดียวกับ index.html",
-    accNameLabel: "ชื่อบัญชี:",
-    accAmountLabel: "ยอดโอน:",
-    uploadSlipLabel: "1. แนบรูปภาพสลิปโอนเงิน (บังคับก่อนรับไฟล์)",
-    verifyBtn: "2. ตรวจสอบสลิปและยืนยันยอดเงินเข้าธนาคาร",
-    driveReady: "✓ ยืนยันสลิปเรียบร้อย! กดปุ่มด้านล่างเพื่อรับไฟล์ผ่าน Google Drive",
-    openDriveBtn: "เปิด Google Drive เพื่อดาวน์โหลดไฟล์",
-    authTitle: "เข้าสู่ระบบสมาชิก",
-    authSub: "บันทึกประวัติการสั่งซื้อและลิงก์ Google Drive ไว้ในบัญชีของคุณ",
-    emailLabel: "อีเมลหรือชื่อผู้ใช้",
-    authSubmit: "เข้าสู่ระบบ",
-    signedInAs: "เข้าสู่ระบบในชื่อ:",
-    logout: "ออกจากระบบ",
-    libraryTitle: "คลังไฟล์ที่สั่งซื้อแล้ว (Google Drive)",
-    librarySub: "รายการสินค้าที่คุณแนบสลิปและยืนยันเรียบร้อยแล้ว",
-    selectBtn: "ดูตัวอย่าง / สั่งซื้อ",
-    ownedBadge: "ซื้อแล้ว",
-    emptyLibrary: "ยังไม่มีรายการสั่งซื้อในบัญชีนี้"
-  },
-  en: {
-    bgm: "BGM",
-    myLibrary: "My Library",
-    login: "Sign In",
-    heroKicker: "CURATED DIGITAL ATELIER",
-    heroTitle: "Elevate Your Craft with Premium Digital Assets",
-    heroSub: "Preview items, pay via PromptPay with slip verification, and access your Google Drive download links immediately.",
-    catalogTitle: "Product Collection",
-    catalogNote: "Select an item to preview and purchase",
-    footerDesc: "Digital atelier offering high-craft templates, presets, and creative assets delivered via Google Drive.",
-    contactTitle: "Contact & Social Channels",
-    priceLabel: "Price",
-    payTitle: "Pay via PromptPay",
-    paySub: "Scan the QR code below using your banking app",
-    qrMissingTitle: "promptpay-qr.png not found",
-    qrMissingSub: "Place your real PromptPay QR image in the same folder as index.html",
-    accNameLabel: "Account:",
-    accAmountLabel: "Amount:",
-    uploadSlipLabel: "1. Upload Payment Slip Image (Required)",
-    verifyBtn: "2. Verify Slip & Bank Transfer",
-    driveReady: "✓ Slip verified! Click below to download via Google Drive",
-    openDriveBtn: "Open Google Drive to Download",
-    authTitle: "Member Sign In",
-    authSub: "Save your purchase history and Google Drive links.",
-    emailLabel: "Email or Username",
-    authSubmit: "Continue",
-    signedInAs: "Signed in as:",
-    logout: "Sign Out",
-    libraryTitle: "Purchased Files (Google Drive)",
-    librarySub: "Items verified with your payment slip",
-    selectBtn: "Preview & Buy",
-    ownedBadge: "Owned",
-    emptyLibrary: "No purchased items yet."
-  }
-};
+    <section class="catalog-section">
+      <div class="section-head">
+        <h2 data-i18n="catalogTitle">คอลเลกชันสินค้า</h2>
+        <span class="section-note" data-i18n="catalogNote">คลิกที่สินค้าเพื่อดูวิดีโอตัวอย่างและรายละเอียด</span>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
 
-// ============================================================================
-// 3. สถานะของแอปพลิเคชัน
-// ============================================================================
-let currentLang = localStorage.getItem("luxe_lang") || "th";
-let currentTheme = localStorage.getItem("luxe_theme") || "dark";
-let currentUser = localStorage.getItem("luxe_user") || "";
-let activeProduct = null;
-let uploadedSlipFile = null;
-
-function getStorageKey() {
-  return currentUser ? `luxe_owned_${currentUser}` : "luxe_owned_guest";
-}
-
-function getOwnedIds() {
-  try {
-    return JSON.parse(localStorage.getItem(getStorageKey()) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function addOwnedId(productId) {
-  const owned = getOwnedIds();
-  if (!owned.includes(productId)) {
-    owned.push(productId);
-    localStorage.setItem(getStorageKey(), JSON.stringify(owned));
-  }
-  updateLibraryBadge();
-  renderProducts();
-}
-
-// ============================================================================
-// 4. ระบบตรวจสอบสลิปโอนเงิน (อ่าน QR มาตรฐาน Bank Slip + รองรับ API ธนาคาร)
-// ============================================================================
-function decodeQrFromImageFile(file) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
-        canvas.width = img.width;
-        canvas.height = img.height;
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        if (typeof jsQR === "function") {
-          const code = jsQR(imageData.data, imageData.width, imageData.height);
-          resolve(code ? code.data : null);
-        } else {
-          resolve(null);
-        }
-      };
-      img.onerror = () => resolve(null);
-      img.src = e.target.result;
-    };
-    reader.onerror = () => resolve(null);
-    reader.readAsDataURL(file);
-  });
-}
-
-function isValidThaiBankSlipPayload(qrPayload) {
-  if (!qrPayload || typeof qrPayload !== "string") return false;
-  // โครงสร้างมาตรฐาน EMVCo Mini-QR บนสลิปธนาคารในประเทศไทย (ขึ้นต้นด้วย 004100060000010103...)
-  return qrPayload.startsWith("00410006") || (qrPayload.includes("00000101") && qrPayload.length >= 35);
-}
-
-function getUsedSlips() {
-  try {
-    return JSON.parse(localStorage.getItem("luxe_used_slip_hashes") || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function markSlipAsUsed(payload) {
-  const used = getUsedSlips();
-  if (!used.includes(payload)) {
-    used.push(payload);
-    localStorage.setItem("luxe_used_slip_hashes", JSON.stringify(used));
-  }
-}
-
-async function handleVerifySlip() {
-  if (!uploadedSlipFile || !activeProduct) return;
-
-  const statusEl = document.getElementById("verifyStatus");
-  const driveBox = document.getElementById("driveDownloadBox");
-  const driveLink = document.getElementById("driveDownloadLink");
-  const verifyBtn = document.getElementById("verifySlipBtn");
-
-  verifyBtn.disabled = true;
-  statusEl.className = "verify-status warning";
-  statusEl.classList.remove("hidden");
-  statusEl.textContent = currentLang === "th"
-    ? "กำลังอ่านรหัส QR บนสลิปและตรวจสอบความถูกต้อง..."
-    : "Reading slip QR code and verifying authenticity...";
-
-  // 1) อ่าน QR Code จากรูปภาพสลิป
-  const qrPayload = await decodeQrFromImageFile(uploadedSlipFile);
-
-  // 2) หากร้านค้าตั้งค่า Backend API จริงไว้ (เช่น SlipOK / EasySlip) ให้ส่งไปเช็กยอดเข้าบัญชีธนาคารจริง
-  if (SHOP_CONFIG.slipVerifyApiUrl) {
-    try {
-      const formData = new FormData();
-      formData.append("file", uploadedSlipFile);
-      formData.append("expectedAmount", String(activeProduct.price));
-      if (qrPayload) formData.append("qrData", qrPayload);
-
-      const res = await fetch(SHOP_CONFIG.slipVerifyApiUrl, {
-        method: "POST",
-        body: formData
-      });
-      const data = await res.json();
-
-      if (res.ok && data.verified) {
-        statusEl.className = "verify-status success";
-        statusEl.textContent = currentLang === "th"
-          ? `ตรวจสอบผ่านระบบธนาคารสำเร็จ! ยอดเงิน ${activeProduct.price} บาท เข้าบัญชีเรียบร้อย`
-          : `Bank API verified! ${activeProduct.price} THB received.`;
-        driveLink.href = activeProduct.driveUrl;
-        driveBox.classList.remove("hidden");
-        addOwnedId(activeProduct.id);
-      } else {
-        statusEl.className = "verify-status error";
-        statusEl.textContent = data.message || (currentLang === "th"
-          ? "ไม่พบยอดเงินเข้าบัญชีธนาคาร หรือสลิปไม่ถูกต้อง"
-          : "Transfer not confirmed by bank API.");
-        verifyBtn.disabled = false;
-      }
-      return;
-    } catch (err) {
-      statusEl.className = "verify-status error";
-      statusEl.textContent = currentLang === "th"
-        ? "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ตรวจสอบสลิปได้ กรุณาลองใหม่"
-        : "Unable to reach slip verification server.";
-      verifyBtn.disabled = false;
-      return;
-    }
-  }
-
-  // 3) โหมด Static Web (GitHub Pages): ตรวจสอบโครงสร้าง QR ของสลิปธนาคารไทยและป้องกันการใช้สลิปซ้ำ
-  if (!qrPayload || !isValidThaiBankSlipPayload(qrPayload)) {
-    statusEl.className = "verify-status error";
-    statusEl.textContent = currentLang === "th"
-      ? "ไม่พบรหัส QR ตรวจสอบสลิปธนาคารในรูปภาพนี้ กรุณาอัปโหลดรูปสลิปโอนเงินจริงที่ชัดเจน"
-      : "No valid Thai bank slip QR code detected in this image. Please upload a clear payment slip.";
-    verifyBtn.disabled = false;
-    return;
-  }
-
-  if (getUsedSlips().includes(qrPayload)) {
-    statusEl.className = "verify-status error";
-    statusEl.textContent = currentLang === "th"
-      ? "สลิปนี้ถูกใช้งานไปแล้ว ไม่สามารถใช้ซ้ำได้"
-      : "This payment slip has already been used.";
-    verifyBtn.disabled = false;
-    return;
-  }
-
-  markSlipAsUsed(qrPayload);
-  statusEl.className = "verify-status success";
-  statusEl.textContent = currentLang === "th"
-    ? "ตรวจสอบรหัส QR สลิปธนาคารเบื้องต้นสำเร็จ (หมายเหตุ: หากต้องการเช็กยอดเงินเข้าบัญชีอัตโนมัติ 100% สามารถเชื่อมต่อ API ธนาคารในไฟล์ script.js)"
-    : "Bank slip QR structure verified. (Connect a bank slip API in script.js for live account balance confirmation.)";
-
-  driveLink.href = activeProduct.driveUrl;
-  driveBox.classList.remove("hidden");
-  addOwnedId(activeProduct.id);
-}
-
-// ============================================================================
-// 5. การแสดงผลหน้าเว็บและ Modal
-// ============================================================================
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", currentTheme);
-  localStorage.setItem("luxe_theme", currentTheme);
-}
-
-function applyLanguage() {
-  document.documentElement.setAttribute("lang", currentLang);
-  localStorage.setItem("luxe_lang", currentLang);
-  const dict = I18N[currentLang];
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-  updateAuthUI();
-  renderProducts();
-}
-
-function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  const owned = getOwnedIds();
-  const dict = I18N[currentLang];
-
-  grid.innerHTML = PRODUCTS.map((item) => {
-    const title = currentLang === "th" ? item.titleTh : item.titleEn;
-    const desc = currentLang === "th" ? item.descTh : item.descEn;
-    const isOwned = owned.includes(item.id);
-    return `
-      <article class="product-card">
-        <div class="card-thumb">
-          <img src="${item.thumb}" alt="${title}" loading="lazy" />
-          ${isOwned ? `<span class="badge-owned">✓ ${dict.ownedBadge}</span>` : ""}
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>✦ LUXE ATELIER</h3>
+        <p data-i18n="footerDesc">สตูดิโอจำหน่ายไฟล์ดิจิทัล เทมเพลต และพรีเซ็ตคุณภาพสูง พร้อมส่งมอบผ่าน Google Drive</p>
+      </div>
+      <div class="footer-contact">
+        <h4 data-i18n="contactTitle">ช่องทางการติดต่อร้านค้า</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/yourshop" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <span>Instagram</span> · @yourshop
+          </a>
+          <a href="https://line.me/ti/p/~yourlineid" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <span>LINE Official</span> · @yourlineid
+          </a>
+          <a href="https://tiktok.com/@yourtiktok" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <span>TikTok</span> · @yourtiktok
+          </a>
         </div>
-        <div class="card-body">
-          <h3 class="card-title">${title}</h3>
-          <p class="card-desc">${desc}</p>
-          <div class="card-footer">
-            <span class="card-price">฿${item.price.toLocaleString()}</span>
-            <button type="button" class="pill-btn primary-btn" onclick="openCheckout('${item.id}')">
-              ${dict.selectBtn}
-            </button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUXE ATELIER. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Product Preview & Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="checkoutModal"></div>
+    <div class="modal-card modal-lg">
+      <button class="close-btn" data-close="checkoutModal" aria-label="Close">✕</button>
+      <div class="checkout-layout">
+        <div class="preview-pane">
+          <div id="mediaContainer" class="media-frame"></div>
+          <h3 id="modalProductTitle" class="modal-title"></h3>
+          <p id="modalProductDesc" class="modal-desc"></p>
+          <div class="price-tag">
+            <span data-i18n="priceLabel">ราคา</span>: <strong id="modalProductPrice"></strong>
           </div>
         </div>
-      </article>
-    `;
-  }).join("");
-}
 
-function openCheckout(productId) {
-  const product = PRODUCTS.find((p) => p.id === productId);
-  if (!product) return;
-  activeProduct = product;
-  uploadedSlipFile = null;
+        <div class="payment-pane">
+          <h4 class="pane-title" data-i18n="payTitle">ชำระเงินผ่าน PromptPay</h4>
+          <p class="pane-sub" data-i18n="paySub">สแกน QR Code ด้านล่างด้วยแอปธนาคารของท่าน</p>
 
-  const title = currentLang === "th" ? product.titleTh : product.titleEn;
-  const desc = currentLang === "th" ? product.descTh : product.descEn;
+          <div class="qr-box">
+            <img id="promptpayQrImg" src="promptpay-qr.png" alt="PromptPay QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex';" />
+            <div id="qrFallback" class="qr-fallback" style="display:none;">
+              <strong data-i18n="qrMissingTitle">กรุณาวางไฟล์ promptpay-qr.png</strong>
+              <span data-i18n="qrMissingSub">วางรูป QR PromptPay จริงของร้านไว้ในโฟลเดอร์เดียวกับ index.html</span>
+            </div>
+            <div class="account-meta">
+              <div><strong data-i18n="accNameLabel">ชื่อบัญชี:</strong> <span id="shopAccName">บจก. ลักซ์ อะเทลิเยร์ (ตัวอย่าง)</span></div>
+              <div><strong data-i18n="accAmountLabel">ยอดโอน:</strong> <span id="payExactAmount" class="gold-text"></span></div>
+            </div>
+          </div>
 
-  document.getElementById("modalProductTitle").textContent = title;
-  document.getElementById("modalProductDesc").textContent = desc;
-  document.getElementById("modalProductPrice").textContent = `฿${product.price.toLocaleString()}`;
-  document.getElementById("payExactAmount").textContent = `฿${product.price.toLocaleString()}`;
-  document.getElementById("shopAccName").textContent = SHOP_CONFIG.accountName;
-  document.getElementById("promptpayQrImg").src = SHOP_CONFIG.qrImageFile;
+          <div class="slip-upload-box">
+            <label for="slipInput" class="upload-label" data-i18n="uploadSlipLabel">
+              1. แนบรูปภาพสลิปโอนเงิน (บังคับก่อนรับไฟล์)
+            </label>
+            <input type="file" id="slipInput" accept="image/*" class="file-input" />
+            <div id="slipPreviewWrap" class="slip-preview-wrap hidden">
+              <img id="slipPreviewImg" alt="Slip Preview" />
+            </div>
 
-  const mediaContainer = document.getElementById("mediaContainer");
-  if (product.videoType === "youtube") {
-    mediaContainer.innerHTML = `<iframe src="${product.videoUrl}" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-  } else {
-    mediaContainer.innerHTML = `<video src="${product.videoUrl}" poster="${product.thumb}" controls playsinline></video>`;
-  }
+            <button id="verifySlipBtn" type="button" class="pill-btn primary-btn full-width" disabled data-i18n="verifyBtn">
+              2. ตรวจสอบสลิปและยืนยันยอดเงินเข้าธนาคาร
+            </button>
 
-  // รีเซ็ตช่องอัปโหลดสลิป
-  document.getElementById("slipInput").value = "";
-  document.getElementById("slipPreviewWrap").classList.add("hidden");
-  document.getElementById("verifySlipBtn").disabled = true;
-  document.getElementById("verifyStatus").classList.add("hidden");
+            <div id="verifyStatus" class="verify-status hidden"></div>
 
-  // หากเคยซื้อแล้ว ให้แสดงปุ่ม Google Drive ทันที
-  const driveBox = document.getElementById("driveDownloadBox");
-  const driveLink = document.getElementById("driveDownloadLink");
-  if (getOwnedIds().includes(product.id)) {
-    driveLink.href = product.driveUrl;
-    driveBox.classList.remove("hidden");
-  } else {
-    driveBox.classList.add("hidden");
-  }
-
-  document.getElementById("checkoutModal").classList.remove("hidden");
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.add("hidden");
-  if (id === "checkoutModal") {
-    document.getElementById("mediaContainer").innerHTML = "";
-  }
-}
-
-function updateAuthUI() {
-  const authBtn = document.getElementById("authBtn");
-  const authForm = document.getElementById("authForm");
-  const loggedInPanel = document.getElementById("loggedInPanel");
-  const currentUserDisplay = document.getElementById("currentUserDisplay");
-
-  if (currentUser) {
-    authBtn.textContent = currentUser;
-    authForm.classList.add("hidden");
-    loggedInPanel.classList.remove("hidden");
-    currentUserDisplay.textContent = currentUser;
-  } else {
-    authBtn.textContent = I18N[currentLang].login;
-    authForm.classList.remove("hidden");
-    loggedInPanel.classList.add("hidden");
-  }
-  updateLibraryBadge();
-}
-
-function updateLibraryBadge() {
-  document.getElementById("libraryCount").textContent = String(getOwnedIds().length);
-}
-
-function renderLibraryModal() {
-  const listEl = document.getElementById("libraryList");
-  const owned = getOwnedIds();
-  const dict = I18N[currentLang];
-
-  if (!owned.length) {
-    listEl.innerHTML = `<p class="modal-desc">${dict.emptyLibrary}</p>`;
-    return;
-  }
-
-  listEl.innerHTML = owned.map((id) => {
-    const item = PRODUCTS.find((p) => p.id === id);
-    if (!item) return "";
-    const title = currentLang === "th" ? item.titleTh : item.titleEn;
-    return `
-      <div class="library-item">
-        <div>
-          <strong>${title}</strong>
-          <div style="font-size:0.82rem; color:var(--text-muted);">Google Drive Ready</div>
+            <div id="driveDownloadBox" class="drive-box hidden">
+              <p class="drive-ready-text" data-i18n="driveReady">✓ ตรวจสอบสลิปสำเร็จ! พร้อมดาวน์โหลดไฟล์ผ่าน Google Drive</p>
+              <a id="driveDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn gold-btn full-width" data-i18n="openDriveBtn">
+                เปิด Google Drive เพื่อดาวน์โหลดไฟล์
+              </a>
+            </div>
+          </div>
         </div>
-        <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn gold-btn">
-          Google Drive ↗
-        </a>
       </div>
-    `;
-  }).join("");
-}
+    </div>
+  </div>
 
-// ============================================================================
-// 6. Event Listeners
-// ============================================================================
-document.addEventListener("DOMContentLoaded", () => {
-  applyTheme();
-  applyLanguage();
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card modal-sm">
+      <button class="close-btn" data-close="authModal" aria-label="Close">✕</button>
+      <h3 class="modal-title" data-i18n="authTitle">เข้าสู่ระบบสมาชิก</h3>
+      <p class="modal-desc" data-i18n="authSub">บันทึกประวัติการสั่งซื้อและลิงก์ Google Drive ของคุณไว้ใช้งานได้ตลอดเวลา</p>
+      <form id="authForm" class="auth-form">
+        <label data-i18n="emailLabel">อีเมลหรือชื่อผู้ใช้</label>
+        <input type="text" id="usernameInput" required placeholder="name@example.com" />
+        <button type="submit" class="pill-btn primary-btn full-width" data-i18n="authSubmit">เข้าสู่ระบบ / สมัครใช้งาน</button>
+      </form>
+      <div id="loggedInPanel" class="hidden">
+        <p class="logged-user"><span data-i18n="signedInAs">เข้าสู่ระบบในชื่อ:</span> <strong id="currentUserDisplay"></strong></p>
+        <button id="logoutBtn" type="button" class="pill-btn full-width" data-i18n="logout">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
 
-  document.getElementById("themeToggle").addEventListener("click", () => {
-    currentTheme = currentTheme === "dark" ? "light" : "dark";
-    applyTheme();
-  });
+  <!-- Purchased Library Modal -->
+  <div id="libraryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="libraryModal"></div>
+    <div class="modal-card modal-md">
+      <button class="close-btn" data-close="libraryModal" aria-label="Close">✕</button>
+      <h3 class="modal-title" data-i18n="libraryTitle">คลังไฟล์ที่สั่งซื้อแล้ว (Google Drive)</h3>
+      <p class="modal-desc" data-i18n="librarySub">รายการสินค้าที่ผ่านการตรวจสอบสลิปเรียบร้อยแล้ว</p>
+      <div id="libraryList" class="library-list"></div>
+    </div>
+  </div>
 
-  document.getElementById("langToggle").addEventListener("click", () => {
-    currentLang = currentLang === "th" ? "en" : "th";
-    applyLanguage();
-  });
-
-  const bgmAudio = document.getElementById("bgmAudio");
-  const musicToggle = document.getElementById("musicToggle");
-  musicToggle.addEventListener("click", () => {
-    if (bgmAudio.paused) {
-      bgmAudio.play().then(() => {
-        musicToggle.classList.add("accent-outline");
-      }).catch(() => {});
-    } else {
-      bgmAudio.pause();
-      musicToggle.classList.remove("accent-outline");
-    }
-  });
-
-  document.getElementById("slipInput").addEventListener("change", (e) => {
-    const file = e.target.files && e.target.files[0];
-    uploadedSlipFile = file || null;
-    const previewWrap = document.getElementById("slipPreviewWrap");
-    const previewImg = document.getElementById("slipPreviewImg");
-    const verifyBtn = document.getElementById("verifySlipBtn");
-
-    if (file) {
-      previewImg.src = URL.createObjectURL(file);
-      previewWrap.classList.remove("hidden");
-      verifyBtn.disabled = false;
-    } else {
-      previewWrap.classList.add("hidden");
-      verifyBtn.disabled = true;
-    }
-  });
-
-  document.getElementById("verifySlipBtn").addEventListener("click", handleVerifySlip);
-
-  document.getElementById("authBtn").addEventListener("click", () => {
-    document.getElementById("authModal").classList.remove("hidden");
-  });
-
-  document.getElementById("authForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const val = document.getElementById("usernameInput").value.trim();
-    if (!val) return;
-    currentUser = val;
-    localStorage.setItem("luxe_user", currentUser);
-    updateAuthUI();
-    renderProducts();
-    closeModal("authModal");
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", () => {
-    currentUser = "";
-    localStorage.removeItem("luxe_user");
-    updateAuthUI();
-    renderProducts();
-    closeModal("authModal");
-  });
-
-  document.getElementById("libraryBtn").addEventListener("click", () => {
-    renderLibraryModal();
-    document.getElementById("libraryModal").classList.remove("hidden");
-  });
-
-  document.querySelectorAll("[data-close]").forEach((el) => {
-    el.addEventListener("click", () => closeModal(el.getAttribute("data-close")));
-  });
-});
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
