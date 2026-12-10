@@ -4,8 +4,9 @@
 const SHOP_CONFIG = {
   accountName: "ชื่อบัญชีร้านค้าของคุณ (เช่น บจก. ลักซ์ อะเทลิเยร์)",
   qrImageFile: "promptpay-qr.png",
-  slipVerifyApiUrl: "https://verify-slip.suridsada7.workers.dev"
+  slipVerifyApiUrl: "https://workers.dev"
 };
+
 
 const PRODUCTS = [
   {
